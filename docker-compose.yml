@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: neo_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-neo_db}
+      MYSQL_USER: ${DB_USERNAME:-neo_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-neo_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - '${DB_PORT:-3307}:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neo_backend
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - '${BACKEND_PORT:-8000}:8000'
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_KEY: ${APP_KEY}
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-neo_db}
+      DB_USERNAME: ${DB_USERNAME:-neo_user}
+      DB_PASSWORD: ${DB_PASSWORD:-neo_pass}
+      NASA_API_KEY: ${NASA_API_KEY}
+    volumes:
+      - ./backend:/var/www/html
+    command: bash -c "composer install && php artisan key:generate && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: neo_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - '${FRONTEND_PORT:-3000}:3000'
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000/api}
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm start"
+
+volumes:
+  db_data:
