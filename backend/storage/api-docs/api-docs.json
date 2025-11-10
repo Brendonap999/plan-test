@@ -6,13 +6,13 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/show": {
+        "/api/show": {
             "get": {
                 "tags": [
-                    "Users"
+                    "Neo"
                 ],
                 "summary": "Show a user",
-                "operationId": "06fc3e3043f5d7c3f9eced1b91ea5c7f",
+                "operationId": "a4eabfb8f00a1fffd519b79273453494",
                 "responses": {
                     "200": {
                         "description": "OK"
@@ -23,8 +23,8 @@
     },
     "tags": [
         {
-            "name": "Users",
-            "description": "Users"
+            "name": "Neo",
+            "description": "Neo"
         }
     ]
 }

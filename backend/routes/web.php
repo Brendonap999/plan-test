@@ -7,4 +7,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/show', [NeoController::class, "show"]);
+Route::get('/api/show', [NeoController::class, "show"]);

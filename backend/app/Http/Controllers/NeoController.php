@@ -15,9 +15,9 @@ class NeoController extends Controller
 {
     /**
      * @OA\Get(
-     *     path="/show",
+     *     path="/api/show",
      *     summary="Show a user",
-     *     tags={"Users"},
+     *     tags={"Neo"},
      *     @OA\Response(response=200, description="OK")
      * )
      */
