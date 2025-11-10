@@ -1,4 +1,4 @@
-1. Summarised NEO Data:
+<!-- 1. Summarised NEO Data:
    • NEO Reference ID neo_reference_id
    • Name name
    • Estimated Diameter Min (Meters) estimated_diameter.meters.estimated_diameter_min
@@ -14,4 +14,8 @@
    • Average Estimated Diameter Min (Meters)
    • Average Estimated Diameter Max (Meters)
    • Max Velocity (Meters per second)
-   • Smallest Miss Distance (Meters)
+   • Smallest Miss Distance (Meters) -->
+
+# Generate Swagger Documentation
+
+php artisan l5-swagger:generate
