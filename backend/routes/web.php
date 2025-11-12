@@ -1,10 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NeoController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/api/show', [NeoController::class, "show"]);
+Route::prefix('api')
+    ->controller(NeoController::class)
+    ->group(function (): void {
+        Route::get('/ingest', 'ingest');
+        Route::get('/analysis', 'getAnalysis');
+    });

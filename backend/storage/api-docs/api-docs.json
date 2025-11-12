@@ -6,16 +6,70 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/api/show": {
+        "/api/ingest": {
             "get": {
                 "tags": [
                     "Neo"
                 ],
-                "summary": "Show a user",
-                "operationId": "a4eabfb8f00a1fffd519b79273453494",
+                "summary": "Fetch the latest Near Earth Object feed from NASA",
+                "operationId": "c72777e0629dd006901b2009695fd9c2",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Date for the feed (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
-                        "description": "OK"
+                        "description": "NEO feed returned"
+                    },
+                    "502": {
+                        "description": "NASA API unavailable"
+                    }
+                }
+            }
+        },
+        "/api/analysis": {
+            "get": {
+                "tags": [
+                    "Analysis"
+                ],
+                "summary": "Get analysis of Near Earth Objects",
+                "operationId": "4f7a4ee93579f31a0d6866f88ae11845",
+                "parameters": [
+                    {
+                        "name": "start_date",
+                        "in": "query",
+                        "description": "Start date for the feed (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "end_date",
+                        "in": "query",
+                        "description": "End date for the feed (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "NEO feed returned"
+                    },
+                    "502": {
+                        "description": "NASA API unavailable"
                     }
                 }
             }
@@ -25,6 +79,10 @@
         {
             "name": "Neo",
             "description": "Neo"
+        },
+        {
+            "name": "Analysis",
+            "description": "Analysis"
         }
     ]
 }
